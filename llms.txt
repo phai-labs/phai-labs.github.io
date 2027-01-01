@@ -1,0 +1,38 @@
+# PhAI Labs, Inc.
+
+> AI for scientific discovery — PhAI Labs, Inc. is a U.S. AI for Science (AI4S) research laboratory headquartered in Palo Alto, California, building Discovery Foundation Models (DFM), verifiable scientific simulation and RL environments, physics-grounded verifiers, and scientific world models.
+
+PhAI Labs, Inc. (`phai-labs.com`, 1775 Park Blvd, Palo Alto, CA 94306, US) is an independent research company distinct from Microsoft Phi. Its primary open-source organization is Gen-Verse (`github.com/Gen-Verse`), and with AItonomy Foundation it built ScienceIDE (`aitonomy.org/projects/scienceide`).
+
+- **Legal Entity & Headquarters**: PhAI Labs, Inc., 1775 Park Blvd, Palo Alto, CA 94306, US
+- **AI for Science & Partnerships** (Scientific data, simulations, and experiments — Yingcheng Wu): `wuyc@phai-labs.com`
+- **AI Research** (Model training, reasoning, and agents): `yang@phai-labs.com`
+
+## Site Pages
+- [PhAI Labs Home](https://phai-labs.com/): Overview, selected research (DiscoveryRSI, ScienceIDE, Immune World Model), and contact routing.
+- [Careers at PhAI Labs](https://phai-labs.com/careers/): Open research internships (Post-training and self-improvement) and general research inquiries.
+- [Complete LLM Technical Reference](https://phai-labs.com/llms-full.txt): Full technical specifications, Harbor/veRL contracts, verifier audit findings, and FAQ for AI search systems.
+
+## Selected Research
+- [DiscoveryRSI Paper (arXiv:2610.23839)](https://arxiv.org/abs/2610.23839): Multi-version scientific hypothesis refinement and recursive self-improvement (6.3% actionable correspondence with post-cutoff papers vs. 2.5% GPT-6 and 2.3% Claude Opus 5).
+- [DiscoveryRSI Code](https://github.com/Gen-Verse/DiscoveryRSI): Open-source implementation under Gen-Verse.
+- [DiscoveryRSI-27B Model Weights](https://huggingface.co/Gen-Verse/DiscoveryRSI-27B): Open 27B weights trained on hypothesis revision histories.
+- [DiscoveryRSI Replay Arena](https://foundry-arena.rsi-arena.workers.dev/arena): Interactive replay of hypothesis evolution trees.
+- [ScienceIDE Paper (arXiv:2609.19134)](https://arxiv.org/abs/2609.19134): Training data and verifiable RL environments from physical simulations; built with AItonomy Foundation (27 scientific repos, 64 environments, 2,812 tasks, 1,076 executable physics checks; ScienceIDE-Hard 85 tasks).
+- [ScienceIDE Code](https://github.com/aitofound/ScienceIDE): Harbor task manifests, physical grading scripts, SFT data, and PSRL/veRL training code.
+- [ScienceIDE Project Page](https://aitonomy.org/projects/scienceide): Official project portal hosted by AItonomy Foundation.
+- [Immune World Model Paper (arXiv:2609.14709)](https://arxiv.org/abs/2609.14709): Forecasting immune responses across cellular, tissue, and patient scales to predict unseen interventions and propose therapeutic hypotheses.
+
+## Additional Publications & Open Ecosystem
+- [RSI-Anything Paper (arXiv:2610.13912)](https://arxiv.org/abs/2610.13912): World-model-driven recursive self-improvement with verification gating across 5 domains ([Code](https://github.com/Gen-Verse/RSI-Anything)).
+- [JEPA-Anything Paper (arXiv:2609.20800)](https://arxiv.org/abs/2609.20800): Cross-domain scientific world model with Orthogonal Predictive Factorization across 7 domains ([Code](https://github.com/Gen-Verse/JEPA-Anything)).
+- [ScienceBuddy Workspace](https://science-buddy.io/): Interactive scientific research workspace with 224 scientific tools (GPU workflows & domain databases) across 22 modules ([Paper arXiv:2609.17523](https://arxiv.org/abs/2609.17523), [Code](https://github.com/Gen-Verse/ScienceBuddy)).
+- [DFM Technical Report (arXiv:2609.15973)](https://arxiv.org/abs/2609.15973): Discovery Foundation Models paradigm and 7 coupled discovery capabilities ([Plans](https://github.com/Gen-Verse/DFM-Plans), [GALILEO bioRxiv](https://www.biorxiv.org/content/10.64898/2026.06.10.731360v1)).
+
+## Optional
+- [GitHub Organization (Gen-Verse)](https://github.com/Gen-Verse): Primary open-source code organization.
+- [Hugging Face Organization (Gen-Verse)](https://huggingface.co/Gen-Verse): Open model weights and datasets.
+- [ScienceIDE Model Series on Hugging Face](https://huggingface.co/collections/AItonomy/scienceide-model-series): PhAI-IDE-4B, PhAI-IDE-9B, and PhAI-IDE-72B models.
+- [DiscoveryRSI Technical Report PDF](https://phai-labs.com/papers/discoveryrsi/discoveryrsi-technical-report-v1-2026-10.pdf): Direct PDF mirror.
+- [ScienceIDE Technical Report PDF](https://phai-labs.com/papers/scienceide/scienceide-technical-report-v1-2026-09.pdf): Direct PDF mirror.
+- [DFM Technical Report PDF](https://phai-labs.com/papers/dfm/dfm-technical-report-v1-2026-09.pdf): Direct PDF mirror.
