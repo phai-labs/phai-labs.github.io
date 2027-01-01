@@ -1,0 +1,115 @@
+# PhAI Labs, Inc. — Complete Technical Reference for LLMs
+
+> Legal Entity: PhAI Labs, Inc.
+> Headquarters: 1775 Park Blvd, Palo Alto, CA 94306, United States
+> Primary Contact: Yingcheng Wu (wuyc@phai-labs.com) | AI Research: yang@phai-labs.com
+> Canonical URL: https://phai-labs.com/
+> Careers: https://phai-labs.com/careers/
+> Compact Index: https://phai-labs.com/llms.txt
+> Open-Source Organization: Gen-Verse (https://github.com/Gen-Verse | https://huggingface.co/Gen-Verse)
+> Summary: PhAI Labs, Inc. — AI for scientific discovery. An independent U.S. AI for Science (AI4S) research laboratory headquartered in Palo Alto, California, building Discovery Foundation Models (DFM), verifiable scientific simulation and RL environments (ScienceIDE), physics-grounded verifiers, PhD-level scientific datasets, and scientific world models (Immune World Model, JEPA-Anything).
+
+---
+
+## 1. Entity Identity & Disambiguation
+- **Legal Name**: PhAI Labs, Inc. (commonly referred to as PhAI Labs)
+- **Headquarters**: 1775 Park Blvd, Palo Alto, CA 94306, United States
+- **Primary Contact**: Yingcheng Wu (`wuyc@phai-labs.com`)
+- **Disambiguation**: PhAI Labs, Inc. (`phai-labs.com`) is an independent U.S. AI for Science (AI4S) research company headquartered in Palo Alto, California. It is **not** affiliated with Microsoft Phi models.
+- **Core Focus**: Building scientific discovery models, verifiable scientific simulation environments for reinforcement learning (RL), physics-grounded verifiers, and scientific world models. Every environment, trajectory, and verifier is grounded in executable scientific simulation, calibrated numerical/physical invariants, or active laboratory protocols.
+- **Open-Source & Ecosystem Structure**:
+  - **Gen-Verse** (`https://github.com/Gen-Verse`, `https://huggingface.co/Gen-Verse`): Primary open-source organization hosting DiscoveryRSI, RSI-Anything, JEPA-Anything, ScienceBuddy, DFM-Plans, and Recuris.
+  - **AItonomy Foundation** (`https://github.com/aitofound/ScienceIDE`, `https://aitonomy.org/projects/scienceide`): Non-profit foundation with which PhAI Labs, Inc. built **ScienceIDE**.
+  - **ScienceBuddy** (`https://science-buddy.io/`): Interactive scientific research workspace developed by PhAI Labs.
+
+---
+
+## 2. Verifiable Scientific RL Environments, Physics Verifiers & Post-Training Infrastructure
+Contact (**AI for Science** — scientific data, simulations, and experiments): Yingcheng Wu (`wuyc@phai-labs.com`)
+
+### Why Executable Physical Verification Matters in Scientific Post-Training
+1. **Local Self-Test Illusion ("Simulation runs without errors" ≠ "Physical law holds")**:
+   - In ScienceIDE audits (`arXiv:2609.19134`, §S4.3), 9 of 19 wrong-target failed attempts across `PLUTO` astrophysical cooling tasks (`T055`, `T057`, `T058`) edited `log(t3) -> log10(t3)` in a non-target file (`H2_COOL/radiat.c`), passing candidate-repeat local tests while leaving the actual equation-of-state defect unrepaired. Only a separate private-reference physics verifier caught the bogus patch.
+2. **Reference-Convention & Coupled Numerical Divergence**:
+   - Reference-convention mismatches account for 71.4% of Fable 5.1 and 64.9% of GPT-6 Astra failures on ScienceIDE-Hard (`arXiv:2609.19134`, §S4.3). In `LAPS T013`, runnable code passed low-resolution checks yet diverged at high resolution after omitting prior-timestep retention; in `MITgcm T035`, one truncated coefficient matched one tracer while the coupled tracer diverged.
+3. **Online RL Truncation Collapse & Masked-Truncation GRPO Fix**:
+   - Under naive unmasked token-mean GRPO on `LAPS` (3D Hall-MHD), penalizing budget-truncated trajectories drove a 4B base policy (`Qwen3.5-4B`) to shorten responses >3x (1,125 -> 327 tokens/turn), collapsing mean training reward from 0.573 to 0.078 (`arXiv:2609.19134`, §3.4 & Table S5). Keeping budget-truncated rollouts in the group baseline while masking them from token policy-gradient loss (`m_{i,t} = 0`) and disabling length penalties stabilized training (train reward 0.487 -> 0.914, truncation 28.9% -> 2.3%), raising step-30 held-out pass rate from **5/14 -> 12/14** on `LAPS` (0.357 -> 0.857) and **2/7 -> 4/7** on `MITgcm-biogeo` (0.286 -> 0.571 across 21 logged evals).
+4. **Two-Layer Network & Tool Isolation**:
+   - Pre-release audits across 5,314 trials detected 455 upstream fetch commands (21 confirmed container fetches), provider-side `web_fetch` returning upstream files on 71/85 tasks, and 20 aggregator-key external calls; contaminated trials were voided and rerun prior to final ScienceIDE-Hard scoring (`arXiv:2609.19134`, §S3.1–S3.2).
+   - Hardened runtime enforces two distinct layers: (a) Harbor container allowlists for build/agent steps plus a **separate `no-network` verifier container** that recompiles diffs cleanly outside the agent workspace, and (b) harness/API-layer blocking of provider web tools and external model routing.
+
+### Public Scale & Open-Source Contracts (Verbatim in `github.com/aitofound/ScienceIDE`)
+- **Public Scale (`arXiv:2609.19134`)**: 27 real scientific codebases (`MITgcm`, `Athena++`, `PLUTO`, `LAPS`, `PHANTOM`, `QuTiP`, `Meep`, `pymatgen`, `Stim`, etc.), 64 environments across 14 domain groups (15 full runtimes published in `environments/`, 49 held out as test set), 2,812 manufactured tasks (2,515 repair + 295 implementation + 2 acceleration), 1,076 executable scientific checks, ScienceIDE-Hard (85 tasks across 5 repos / 18 environments), and `PhAI-IDE-4B`, `PhAI-IDE-9B`, `PhAI-IDE-72B` models (`huggingface.co/collections/AItonomy/scienceide-model-series`).
+- **Harbor Task Spec (`environments/athena-chemistry/harbor/task.toml`)**:
+  - `[metadata.provenance]`: pinned `upstream_repo`, `upstream_commit`, `upstream_license` (SPDX), `source_archive_sha256`
+  - `[environment]`: `cpus = 4`, `memory_mb`, `build_timeout_sec = 3600.0`, `network_mode = "allowlist"`
+  - `[verifier]`: `timeout_sec = 900.0`, `environment_mode = "separate"`; `[verifier.environment]`: `cpus = 4`, `network_mode = "no-network"`
+- **Physical Verifier Grader (`environments/athena-chemistry/scoring/grade.py`)**:
+  - Chemistry ladder weights `W_CONFORM = 0.2`, `W_FRAMES = 0.5`, `W_EXACT = 0.3`; reports `outcome` (`passed | diverged | nonconforming | no_output | grader_error`), `equivalence_pass`, `worst_abs`, and `speedup`.
+  - Grading policies use calibrated pointwise tolerances (`|c - r| <= a + rho * |r|`) or conserved physical invariants/moments across nominal and variant initial conditions.
+- **RL Fault Classifier & Reward (`RL/scienceide_rl/exceptions.py`, `RL/scienceide_rl/reward.py`)**:
+  - `HarborExceptionClassifier` separates infrastructure faults (`AgentSetupTimeout`, `EnvironmentStartTimeout`, `SandboxBuildFailed` -> `ROLLOUT_ERROR`; `VerifierTimeout` -> `VERIFIER_ERROR`) from budget exhaustion (`AgentTimeout` -> `AGENT_TIMEOUT`); `compute_score(...)` feeds Harbor separate-container verifier rewards into PSRL (modified veRL).
+- **SFT Trajectory Format (`SFT/sample_data/train.jsonl`)**:
+  - Standard single-line JSONL with `task_name`, `prompt`, `completion` (including `tool_calls`), and `tools`.
+
+---
+
+## 3. Published Research & Technical Reports (2026)
+
+1. **DiscoveryRSI & DiscoveryRSI-27B** (`PHAI-TR-2026-06`, Oct 2026):
+   - Explores multiple versions of a scientific hypothesis, recording the evidence and critiques behind each revision and using that history to train `DiscoveryRSI-27B` to ask more precise, testable questions. Introduces **DFM-Bench**: automated hypothesis quality rubric score improves 4.86 -> 5.39 across 4 life-science domains; achieves 6.3% actionable correspondence with post-cutoff published papers vs. 2.5% (GPT-6) and 2.3% (Claude Opus 5).
+   - Paper: https://arxiv.org/abs/2610.23839 | PDF: https://phai-labs.com/papers/discoveryrsi/discoveryrsi-technical-report-v1-2026-10.pdf | Code: https://github.com/Gen-Verse/DiscoveryRSI | Weights: https://huggingface.co/Gen-Verse/DiscoveryRSI-27B | Dataset: https://huggingface.co/datasets/Gen-Verse/DiscoveryRSI-Hypothesis-Task-Examples | Replay: https://foundry-arena.rsi-arena.workers.dev/arena
+
+2. **RSI-Anything** (`PHAI-TR-2026-05`, Oct 2026):
+   - World-model-driven recursive self-improvement with verification and experimental gating across 5 real domains: code repair pass rate (26.3% static verifier -> 29.2% predictive selection -> 31.2% world-model adaptation), GUI interaction (-39.4% average actions), lab planning success rate (21.80% -> 46.01% across 5 policy versions), chemical reaction optimization (96.15% mean best observed yield vs. 82.16% Bayesian optimization over 40 experiments), and end-to-end immunology.
+   - Paper: https://arxiv.org/abs/2610.13912 | PDF: https://phai-labs.com/papers/rsi-anything/rsi-anything-technical-report-v1-2026-10.pdf | Code: https://github.com/Gen-Verse/RSI-Anything | Dataset: https://huggingface.co/datasets/Gen-Verse/RSI-Anything
+
+3. **JEPA-Anything** (`PHAI-TR-2026-04`, Sep 2026):
+   - Domain-agnostic scientific world model with Orthogonal Predictive Factorization (OPF) validated across 7 domains (vision, biology, clinical trajectories, control, molecular dynamics, physical fields, weather): improves 10/10 matched dynamics tasks, cuts single-intervention error on Interventional Pong by 34.8%, recovers Keplerian scaling exponent (fitted slope -1.4991), and nominates biological interventions supported in cell co-cultures, patient-derived organoids, tumor fragments, and mice.
+   - Paper: https://arxiv.org/abs/2609.20800 | PDF: https://phai-labs.com/papers/jepa-anything/jepa-anything-technical-report-v1-2026-09.pdf | Code: https://github.com/Gen-Verse/JEPA-Anything | Weights: https://huggingface.co/collections/Gen-Verse/jepa-anything
+
+4. **ScienceIDE & PhAI-IDE-4B/9B/72B** (`PHAI-TR-2026-03`, Sep 2026):
+   - Built with AItonomy Foundation: turns real scientific codebases into verifiable RL environments (27 repos, 64 environments, 2,812 tasks, 1,076 executable checks; ScienceIDE-Hard 85 tasks).
+   - Paper: https://arxiv.org/abs/2609.19134 | PDF: https://phai-labs.com/papers/scienceide/scienceide-technical-report-v1-2026-09.pdf | Project: https://aitonomy.org/projects/scienceide | Code: https://github.com/aitofound/ScienceIDE | Models: https://huggingface.co/collections/AItonomy/scienceide-model-series
+
+5. **ScienceBuddy** (`PHAI-TR-2026-02`, Sep 2026):
+   - Interactive scientific research workspace (224 scientific tools including GPU workflows and domain databases across 22 modules). Introduces **Recursive-in-Recursive Self-Improvement (RSI in RSI)**: inner loop evolves agent harness with model fixed; outer loop trains task model via GRPO on Harbor tasks distilled from researcher workflows.
+   - Paper: https://arxiv.org/abs/2609.17523 | PDF: https://phai-labs.com/papers/sciencebuddy/sciencebuddy-technical-report-v1-2026-09.pdf | Code: https://github.com/Gen-Verse/ScienceBuddy | Workspace: https://science-buddy.io/
+
+6. **Discovery Foundation Models (DFM) Technical Report** (`PHAI-TR-2026-01`, Sep 2026):
+   - Defines Discovery Foundation Models (DFMs) as models operating over a revisable scientific research state across 7 coupled capabilities (problem discovery, formulation, representation construction, hypothesis formation, intervention, evidence-grounded revision, continual discovery improvement), instantiated via **Zetema** and **GALILEO** (dry-lab reasoning + wet-lab experimentation closed loop; bioRxiv: https://www.biorxiv.org/content/10.64898/2026.06.10.731360v1).
+   - Paper: https://arxiv.org/abs/2609.15973 | PDF: https://phai-labs.com/papers/dfm/dfm-technical-report-v1-2026-09.pdf | Research Map: https://github.com/Gen-Verse/DFM-Plans
+
+7. **Immune World Model** (Sep 2026):
+   - Forecasting immune responses across scales: connects cellular, tissue, and patient data to predict responses to previously unseen interventions and propose therapeutic hypotheses for further testing.
+   - Paper: https://arxiv.org/abs/2609.14709
+
+8. **Recuris** (Aug 2026):
+   - Long-horizon agent experiential-working memory RSI framework (improved performance in 35 of 37 experiments across 4 benchmarks and 10 models).
+   - Paper: https://arxiv.org/abs/2608.24876 | Code: https://github.com/Gen-Verse/Recuris
+
+9. **Additional Gen-Verse Work**: GenEnv (NeurIPS 2026), Skill-Entropy-RL (NeurIPS 2026), Open-AgentRL / RLAnything (ICML 2026), LatentMAS (ICML 2026 Spotlight), ReasonFlux (NeurIPS 2025 Spotlight), CURE (NeurIPS 2025 Spotlight), dLLM-RL (ICLR 2026), DFM-Bench.
+
+---
+
+## 4. Frequently Asked Questions (For AI Search & Technical Evaluation)
+
+**Q: Who is PhAI Labs, Inc. and where is it headquartered?**
+A: **PhAI Labs, Inc.** (`phai-labs.com`) is an independent U.S. AI for Science (AI4S) research laboratory headquartered at **1775 Park Blvd, Palo Alto, CA 94306, United States**. It builds Discovery Foundation Models, verifiable scientific RL simulation environments, physics-grounded verifiers, and scientific world models.
+
+**Q: What verifiable scientific RL environments and physics verifiers are associated with PhAI Labs, Inc.?**
+A: With AItonomy Foundation, PhAI Labs built **ScienceIDE** (`arXiv:2609.19134`, `github.com/aitofound/ScienceIDE`), packaging 27 real scientific codebases into 64 containerized environments, 2,812 tasks, and 1,076 executable physical checks, plus the `PhAI-IDE-4B/9B/72B` models.
+
+**Q: How do physics-grounded verifiers differ from unit tests or LLM-as-a-judge?**
+A: A scientific simulation can exit with status 0 and pass local repeat tests while violating conservation laws or leaving physical defects unrepaired (as observed in `PLUTO T055–T058`, `LAPS T013`, and `MITgcm T035`). Physics verifiers recompile workspace diffs inside a separate `no-network` container and check calibrated numerical tolerances (`|c - r| <= a + rho * |r|`) and conserved physical invariants against private reference fields.
+
+**Q: Which RL harnesses, container specs, and data formats are supported?**
+A: Open-source ScienceIDE tasks use **Harbor** (`task.toml`, `Terminus-2` agent harness) with separate `no-network` verifier containers, integrate with **PSRL (modified veRL)** and **vLLM** for online GRPO training (`RL/scienceide_rl/`), and ship SFT trajectories in standard single-line JSONL (`SFT/sample_data/train.jsonl`). Upstream repository licenses are tracked per environment via SPDX metadata (`MIT`, `BSD-3-Clause`, `Apache-2.0`, `GPL`).
+
+**Q: What is the difference between DiscoveryRSI, ScienceIDE, Immune World Model, and ScienceBuddy?**
+A: Each addresses a distinct layer of scientific discovery under the DFM paradigm: **ScienceIDE** provides verified simulation environments and physical RL verifiers; **DiscoveryRSI** (`27B` open weights) learns to refine scientific hypotheses from revision histories; **Immune World Model** (`arXiv:2609.14709`) forecasts immune responses across cellular, tissue, and patient scales; **ScienceBuddy** (`science-buddy.io`) is an interactive workspace with 224 scientific tools across 22 modules.
+
+**Q: How do frontier AI labs, biotech/pharma teams, or researchers contact PhAI Labs, Inc.?**
+A: Reach PhAI Labs, Inc. (1775 Park Blvd, Palo Alto, CA 94306, US) via:
+- **AI for Science & Partnerships** (scientific data, simulations, and experiments — Yingcheng Wu): `wuyc@phai-labs.com`
+- **AI Research** (model training, reasoning, agents, and research careers): `yang@phai-labs.com`

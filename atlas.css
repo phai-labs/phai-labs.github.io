@@ -1,0 +1,150 @@
+:root{
+  --ink:#10171f;--text:#434c59;--soft:#616a75;--hair:#dcdfe0;--blue:#005db0;
+  --sans:Arial,"Helvetica Neue",Helvetica,"Liberation Sans",sans-serif;
+  --edge:clamp(20px,5.4vw,92px);
+  --col:26%;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:2rem}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;color:var(--ink);background:#fefefd;font:400 1rem/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+a,button,summary{color:inherit;text-decoration:none;cursor:pointer;transition:color .18s}
+button{font:inherit;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+::selection{background:#d2e9ff;color:#101621}
+img{display:block;width:100%;height:auto}
+main{flex:1}
+.frame{max-width:1740px;padding-inline:var(--edge);margin:auto}
+.measure{width:min(100% - 2 * var(--edge),64rem);margin-inline:auto}
+.bar,footer,footer div,nav,.resources{display:flex;align-items:center}
+.bar,footer{justify-content:space-between}
+.bar{height:clamp(86px,7.6vw,120px)}
+.brand{width:clamp(100px,7.8vw,128px)}
+nav{gap:clamp(22px,2.8vw,44px);letter-spacing:-.015em}
+nav a,nav button,footer a,.resources a{display:inline-flex;align-items:center;min-height:44px}
+nav [aria-current]{color:var(--blue)}
+
+/* A small vignette on the same ground as the type. */
+.intro{text-align:center;padding:clamp(14px,3.5svh,58px) var(--edge) clamp(68px,11svh,126px);overflow:clip}
+.painting{position:relative;margin:0 auto clamp(22px,3.5svh,48px);width:min(100%,clamp(370px,56svh,560px));aspect-ratio:2.22;mix-blend-mode:multiply}
+.scene{position:absolute;left:50%;top:50%;pointer-events:none}
+.scene img,.scene canvas{position:absolute;inset:0;width:100%;height:100%}
+/* On tall screens, keep the initial layout intact and leave enough
+   natural travel above the footer for the scroll interaction. */
+@media(prefers-reduced-motion:no-preference){
+  .home.interactive-field{min-height:calc(100vh + 116px);min-height:calc(100lvh + 116px)}
+}
+.home .scene{transform:translate(-50%,calc(-50% + var(--offset,0px)));width:100%;aspect-ratio:20/9}
+.home .scene canvas,.home .scene.running img{visibility:hidden}
+.home .scene.running canvas{visibility:visible}
+.jobs .painting{aspect-ratio:1.87}
+.jobs .scene{
+  aspect-ratio:2.403;transform:translate(-65%,-50%);width:136%;
+  mask-image:radial-gradient(ellipse 34% 50% at 65% 50%,#000 48%,#000c 64%,transparent 98%)
+}
+h1{font-size:clamp(2.95rem,5.2vw,5.65rem);font-weight:400;line-height:1.08;letter-spacing:-.057em;text-wrap:balance}
+.intro p{font-size:clamp(1.09rem,1.42vw,1.35rem);color:var(--text);letter-spacing:-.014em;text-wrap:balance;margin:clamp(14px,1.18vw,21px) auto 0}
+.jobs .intro p{max-width:42ch}
+.listing h2{font-size:1.08rem;letter-spacing:-.017em;font-weight:400;margin:0 0 1rem}
+details{border-top:1px solid var(--hair)}
+details:last-of-type{border-bottom:1px solid var(--hair)}
+summary{display:grid;align-items:center;gap:1rem;list-style:none;padding-block:1.35rem}
+summary::-webkit-details-marker{display:none}
+.study summary{grid-template-columns:var(--col) minmax(0,1fr) auto 22px;min-height:clamp(76px,9.1svh,94px)}
+summary h3{font-weight:500;font-size:clamp(1.2rem,1.53vw,1.4rem);letter-spacing:-.037em;line-height:1.25}
+.topic,.position p,.place{font-size:1.04rem;letter-spacing:-.012em;color:var(--text)}
+time,.place{white-space:nowrap;color:var(--soft);font-size:.94rem;letter-spacing:-.006em;margin-inline-end:1.05rem}
+.plus,.dismiss span{width:16px;height:16px;position:relative;display:block;justify-self:end}
+.plus::before,.plus::after,.dismiss span:before,.dismiss span:after{content:"";position:absolute;inset:calc(50% - .75px) 0 auto;height:1.5px;background:currentColor}
+.plus:after{transform:rotate(90deg);transition:transform .22s}
+[open]>summary .plus:after{transform:rotate(0)}
+details[open]>summary h3{color:var(--blue)}
+.abstract{margin-left:calc(var(--col) + 1rem);margin-right:6%;padding-bottom:1.5rem}
+.abstract p,.job p,.inquiries p{font-size:1.03rem;color:var(--text);line-height:1.62;letter-spacing:-.01em;text-wrap:pretty}
+.resources{flex-wrap:wrap;gap:0 1.5rem;margin-top:.6rem}
+.resources a,.underline{color:var(--blue);text-underline-offset:4px}
+.underline{text-decoration:underline;text-decoration-color:#afc4e9}
+footer{padding-block:clamp(48px,8vh,88px) 2rem;font-size:.93rem;letter-spacing:-.01em;color:var(--soft)}
+footer div{gap:1.7rem}
+dialog{width:min(29rem,100% - 36px);margin:auto;border:none;background:#fff;color:var(--ink);box-shadow:0 10px 60px #112b491c;padding:2.1rem}
+dialog::backdrop{background:#111d312b;backdrop-filter:blur(4px)}
+dialog h2{font-size:2rem;font-weight:400;letter-spacing:-.04em;margin:0 20px 1.6rem 0;line-height:1.14}
+.dismiss{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:44px;height:44px}
+.dismiss span{transform:rotate(45deg);justify-self:center;width:18px;height:18px}
+.dismiss span:after{transform:rotate(90deg)}
+.email-row{border-top:1px solid var(--hair);padding-top:1.2rem}
+.email-row+.email-row{margin-top:1.45rem}
+.email-row h3,.inquiry h3{font-weight:500;font-size:1.2rem;letter-spacing:-.03em;line-height:1.3}
+.email-row p{margin:.3rem 0 .5rem;color:var(--text);letter-spacing:-.012em;text-wrap:pretty}
+.email-row a{display:inline-block;font-size:1.04rem}
+.inquiries{padding-top:2.8rem}
+.inquiries h2{font-size:1.33rem;line-height:1.28;letter-spacing:-.035em;font-weight:400;margin-bottom:.6rem}
+.inquiry-list{margin-top:1.6rem}
+.inquiry{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.35rem 1rem;border-top:1px solid var(--hair);padding:1.2rem 0}
+.inquiry:last-child{border-bottom:1px solid var(--hair)}
+.inquiry a{font-size:1.02rem;letter-spacing:-.01em}
+.opening summary{grid-template-columns:1fr auto 22px}
+.position p{margin-top:.35rem}
+.job{display:grid;grid-template-columns:1fr 1.9fr;gap:7%;padding:1rem 0 2.8rem}
+.job h4{font-weight:500;margin-bottom:.5rem;font-size:1.09rem;letter-spacing:-.018em}
+.terms div+div,.description p+h4{margin-top:1.75rem}
+.apply{display:inline-flex;color:white;background:var(--ink);padding:.72rem 1.4rem;margin-top:1.65rem;border-radius:3rem}
+@media(hover:hover){
+ a:hover,button:hover,summary:hover{color:var(--blue)}
+ .resources a:hover,.underline:hover{text-decoration:underline}
+ .apply:hover{color:#fff;background:var(--blue)}
+}
+@media(max-width:940px){
+  :root{--col:30%}
+  .intro p{max-width:42ch}
+  .study summary{gap:.75rem;grid-template-columns:var(--col) minmax(0,1fr) auto 17px}
+  .abstract{margin-left:calc(var(--col) + .75rem)}
+  time,.place{margin-right:.4rem}
+  .topic{font-size:1rem}
+  .painting{width:min(54vw,430px)}
+}
+@media(max-width:760px){
+  .bar{height:78px}
+  .brand{width:90px}
+  nav{gap:clamp(14px,4.4vw,22px);font-size:.96rem}
+  .intro{padding-block:clamp(29px,6svh,60px) clamp(60px,9svh,92px)}
+  .painting{width:min(94%,382px);margin-bottom:clamp(28px,4.25vh,42px)}
+  h1{font-size:clamp(1.875rem,8.5vw,2.95rem)}
+  .intro p{font-size:1.02rem;line-height:1.55;max-width:23rem}
+  .listing h2{font-size:1rem;margin-bottom:.85rem}
+  .study summary{grid-template-columns:1fr auto 16px;gap:.42rem .85rem;padding:1.32rem 0}
+  .topic{grid-row:2;grid-column:1/-1;text-wrap:pretty}
+  .study h3{font-size:clamp(1.1rem,4.75vw,1.21rem)}
+  time,.place{font-size:.875rem;margin:0}
+  .abstract{margin:0;padding-bottom:1.25rem}
+  .abstract p,.job p,.inquiries p{font-size:1rem}
+  .opening summary{grid-template-columns:auto 20px;gap:.32rem 1rem}
+  .place{grid-area:2/1}
+  .opening .plus{grid-area:1/2}
+  .job{grid-template-columns:1fr;gap:1.5rem;padding:0 0 2rem}
+  .inquiries{padding-top:2rem}
+  .inquiries h2{font-size:1.2rem}
+  .inquiry{padding-block:.85rem}
+  .inquiry h3{font-size:1.07rem}
+  .inquiry a{font-size:1rem;padding-block:.25rem}
+  .resources{gap:0 1.2rem}
+  footer{flex-direction:column-reverse;align-items:flex-start;gap:.55rem;padding:2rem 0 1.6rem;font-size:.9rem}
+  footer div{gap:1.3rem;flex-wrap:wrap}
+  dialog{padding:1.6rem}
+  dialog h2{font-size:1.72rem}
+}
+@media(max-width:360px){
+  .inquiry{flex-direction:column;gap:0}
+  .home nav a:first-child,.jobs nav a[aria-current]{display:none}
+}
+@media(max-width:370px){
+  nav{gap:13px;font-size:.9rem}
+  .brand{width:80px}
+  h1{font-size:8.5vw}
+  .study summary{gap:.45rem .5rem}
+  .study h3{font-size:1.045rem}
+  time{font-size:.82rem}
+  footer div{gap:1.1rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}

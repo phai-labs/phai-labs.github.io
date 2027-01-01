@@ -1,213 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://phai-labs.com/zh/careers/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/careers/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/careers/"/>
+    <loc>https://phai-labs.com/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://phai-labs.com/careers/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/careers/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/careers/"/>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://phai-labs.com/zh/investors/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/investors/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/investors/"/>
+    <loc>https://phai-labs.com/llms.txt</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://phai-labs.com/investors/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/investors/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/investors/"/>
+    <loc>https://phai-labs.com/llms-full.txt</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://phai-labs.com/zh/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/"/>
+    <loc>https://phai-labs.com/papers/discoveryrsi/discoveryrsi-technical-report-v1-2026-10.pdf</loc>
+    <lastmod>2026-10-19</lastmod>
   </url>
   <url>
-    <loc>https://phai-labs.com/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/"/>
+    <loc>https://phai-labs.com/papers/scienceide/scienceide-technical-report-v1-2026-09.pdf</loc>
+    <lastmod>2026-09-17</lastmod>
   </url>
   <url>
-    <loc>https://phai-labs.com/zh/news/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/news/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/news/"/>
+    <loc>https://phai-labs.com/papers/rsi-anything/rsi-anything-technical-report-v1-2026-10.pdf</loc>
+    <lastmod>2026-10-10</lastmod>
   </url>
   <url>
-    <loc>https://phai-labs.com/news/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/news/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/news/"/>
+    <loc>https://phai-labs.com/papers/jepa-anything/jepa-anything-technical-report-v1-2026-09.pdf</loc>
+    <lastmod>2026-09-18</lastmod>
   </url>
   <url>
-    <loc>https://phai-labs.com/zh/collaborate/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/collaborate/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/collaborate/"/>
+    <loc>https://phai-labs.com/papers/sciencebuddy/sciencebuddy-technical-report-v1-2026-09.pdf</loc>
+    <lastmod>2026-09-16</lastmod>
   </url>
   <url>
-    <loc>https://phai-labs.com/collaborate/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/collaborate/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/collaborate/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/zh/tech/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/tech/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/tech/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/tech/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/tech/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/tech/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/zh/papers/dfm/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/papers/dfm/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/papers/dfm/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/zh/papers/sciencebuddy/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/papers/sciencebuddy/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/papers/sciencebuddy/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/zh/papers/scienceide/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/papers/scienceide/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/papers/scienceide/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/zh/papers/jepa-anything/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/papers/jepa-anything/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/papers/jepa-anything/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/zh/papers/rsi-anything/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/papers/rsi-anything/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/papers/rsi-anything/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/zh/papers/discoveryrsi/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/papers/discoveryrsi/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/papers/discoveryrsi/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/papers/dfm/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/papers/dfm/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/papers/dfm/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/papers/sciencebuddy/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/papers/sciencebuddy/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/papers/sciencebuddy/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/papers/scienceide/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/papers/scienceide/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/papers/scienceide/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/papers/jepa-anything/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/papers/jepa-anything/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/papers/jepa-anything/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/papers/rsi-anything/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/papers/rsi-anything/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/papers/rsi-anything/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/papers/discoveryrsi/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/papers/discoveryrsi/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/papers/discoveryrsi/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/zh/news/discoveryrsi/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/news/discoveryrsi/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/news/discoveryrsi/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/zh/news/rsi-anything/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/news/rsi-anything/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/news/rsi-anything/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/zh/news/jepa-anything/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/news/jepa-anything/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/news/jepa-anything/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/zh/news/scienceide/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/news/scienceide/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/news/scienceide/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/zh/news/sciencebuddy/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/news/sciencebuddy/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/news/sciencebuddy/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/zh/news/scientist-collaboration/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/news/scientist-collaboration/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/news/scientist-collaboration/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/zh/news/dfm-launch/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/news/dfm-launch/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/news/dfm-launch/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/news/discoveryrsi/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/news/discoveryrsi/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/news/discoveryrsi/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/news/rsi-anything/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/news/rsi-anything/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/news/rsi-anything/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/news/jepa-anything/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/news/jepa-anything/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/news/jepa-anything/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/news/scienceide/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/news/scienceide/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/news/scienceide/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/news/sciencebuddy/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/news/sciencebuddy/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/news/sciencebuddy/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/news/scientist-collaboration/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/news/scientist-collaboration/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/news/scientist-collaboration/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/news/dfm-launch/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/news/dfm-launch/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/news/dfm-launch/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/zh/products/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/products/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/products/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/products/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/products/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/products/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/zh/about/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/about/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/about/"/>
-  </url>
-  <url>
-    <loc>https://phai-labs.com/about/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://phai-labs.com/about/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://phai-labs.com/zh/about/"/>
+    <loc>https://phai-labs.com/papers/dfm/dfm-technical-report-v1-2026-09.pdf</loc>
+    <lastmod>2026-09-15</lastmod>
   </url>
 </urlset>
